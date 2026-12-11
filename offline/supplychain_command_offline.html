@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupplyChain Command Pro | Fact-Based EXIM, Standard Costing, Procurement, WMS & Loss Prevention Academy</title>
+  <style>
+    :root {
+      --navy: #061D42;
+      --navy-mid: #0F2D5C;
+      --blue: #0B5ED7;
+      --teal: #0E8A7D;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --red: #B91C1C;
+      --red-bg: #FEF2F2;
+      --green: #15803D;
+      --green-bg: #F0FDF4;
+      --slate: #1E293B;
+      --muted: #475569;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.55;
+    }
+    .hero {
+      background: linear-gradient(135deg, #031129 0%, #092550 55%, #0B5563 100%);
+      color: #fff;
+      padding: 24px 28px 20px;
+      border-bottom: 4px solid var(--amber);
+      box-shadow: 0 4px 16px rgba(6, 29, 66, 0.25);
+    }
+    .hero-top {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #F1F5F9;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .badge:hover {
+      background: rgba(255,255,255,0.26);
+      border-color: #5EEAD4;
+      transform: translateY(-1px);
+    }
+    .badge.gold { background: rgba(217, 119, 6, 0.28); border-color: #FBBF24; color: #FDE68A; }
+    .hero h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 6px; }
+    .hero p { color: #CBD5E1; font-size: 14px; max-width: 860px; }
+    .hero-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+    }
+    .hero-btn.primary { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .hero-btn:hover { opacity: 0.92; }
+
+    .author-box {
+      background: rgba(4, 21, 48, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 10px;
+      padding: 13px 16px;
+      min-width: 315px;
+      font-size: 12.5px;
+    }
+    .author-box strong { color: #FDE68A; font-size: 14px; display: block; margin-bottom: 3px; }
+    .author-box span { color: #E2E8F0; display: block; }
+    .author-links { margin-top: 7px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .author-links a { color: #5EEAD4; text-decoration: none; font-weight: 700; font-size: 12px; }
+    .author-links a:hover { text-decoration: underline; }
+
+    .kpi-strip {
+      max-width: 1440px;
+      margin: 16px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+    .kpi-card {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi-card .val { font-size: 18px; font-weight: 800; color: #5EEAD4; }
+    .kpi-card .lbl { font-size: 11.5px; color: #E2E8F0; }
+
+    .nav-wrap {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .nav-tabs {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 8px 16px;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--bg); color: var(--navy); }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .container { max-width: 1440px; margin: 18px auto 44px; padding: 0 18px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 16.5px; color: var(--navy); margin-bottom: 6px; }
+    .card h3 { font-size: 14.5px; color: var(--navy-mid); margin: 12px 0 6px; }
+    .card p.sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--slate);
+      background: #fff;
+    }
+    input:focus, select:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+
+    .btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn.teal { background: var(--teal); }
+    .btn.amber { background: var(--amber); }
+    .btn.navy { background: var(--navy); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: var(--navy); color: #fff; text-align: left; padding: 9px 10px; font-size: 12px; font-weight: 700; }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill.green { background: var(--green-bg); color: var(--green); border: 1px solid #86EFAC; }
+    .pill.amber { background: var(--amber-bg); color: #92400E; border: 1px solid #FCD34D; }
+    .pill.red { background: var(--red-bg); color: var(--red); border: 1px solid #FCA5A5; }
+
+    .alert-box {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .alert-box.red { background: var(--red-bg); border-left: 4px solid var(--red); color: #7F1D1D; }
+    .alert-box.amber { background: var(--amber-bg); border-left: 4px solid var(--amber); color: #78350F; }
+    .alert-box.green { background: var(--green-bg); border-left: 4px solid var(--green); color: #14532D; }
+    .alert-box.blue { background: #EFF6FF; border-left: 4px solid var(--blue); color: #1E3A8A; }
+
+    .result-banner {
+      background: #EFF6FF;
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .result-banner .metric strong { display: block; font-size: 17.5px; color: var(--navy); }
+    .result-banner .metric span { font-size: 11.5px; color: var(--muted); }
+
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 7px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .chk-item input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; cursor: pointer; }
+    .chk-item.done { background: var(--green-bg); border-color: #86EFAC; }
+
+    .vid-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .vid-card h4 { color: var(--navy); font-size: 14px; }
+    .vid-card p { font-size: 12.5px; color: var(--muted); }
+
+    @media print {
+      .nav-wrap, .btn, .hero-actions { display: none !important; }
+      .panel { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div id="executive-banner-frame" style="max-width:1440px;margin:0 auto 16px;border-radius:12px;overflow:hidden;border:2px solid rgba(251,191,36,0.65);box-shadow:0 10px 28px rgba(0,0,0,0.45);background:#041229;position:relative;">
+    <img src="assets/banner.jpg" alt="SupplyChain Command Pro Executive Banner" style="width:100%;max-height:360px;object-fit:cover;display:block;" onerror="this.style.display='none';document.getElementById('svg-hero-banner').style.display='block';" />
+    <div id="svg-hero-banner" style="display:none;width:100%;">
+      <svg viewBox="0 0 1400 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#031129"/>
+            <stop offset="55%" stop-color="#0A2854"/>
+            <stop offset="100%" stop-color="#0C5B6B"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#F59E0B"/>
+            <stop offset="50%" stop-color="#FDE68A"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+        </defs>
+        <rect width="1400" height="320" fill="url(#bgGrad)"/>
+        <!-- Subtle Global Trade Grid & Network Arcs -->
+        <g stroke="#38BDF8" stroke-opacity="0.16" fill="none">
+          <circle cx="240" cy="240" r="140"/>
+          <circle cx="240" cy="240" r="95"/>
+          <ellipse cx="240" cy="240" rx="140" ry="50"/>
+          <ellipse cx="240" cy="240" rx="50" ry="140"/>
+          <path d="M 140 220 Q 450 70 860 190" stroke="#FBBF24" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="6 5"/>
+          <path d="M 290 250 Q 600 130 910 230" stroke="#5EEAD4" stroke-width="2" stroke-opacity="0.5"/>
+        </g>
+        <!-- Cargo Vessel & Container Crane Silhouette -->
+        <g transform="translate(640,145)">
+          <!-- Port Gantry Crane -->
+          <path d="M 180 140 L 180 15 L 220 15 L 220 140 M 140 42 L 265 42" stroke="#94A3B8" stroke-width="4" fill="none"/>
+          <line x1="180" y1="15" x2="145" y2="42" stroke="#94A3B8" stroke-width="2.5"/>
+          <line x1="220" y1="15" x2="260" y2="42" stroke="#94A3B8" stroke-width="2.5"/>
+          <!-- Vessel Hull -->
+          <polygon points="10,120 245,120 225,148 25,148" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+          <!-- Stacked Containers -->
+          <rect x="35" y="96" width="38" height="22" rx="2" fill="#D97706"/>
+          <rect x="76" y="96" width="38" height="22" rx="2" fill="#0E8A7D"/>
+          <rect x="117" y="96" width="38" height="22" rx="2" fill="#2563EB"/>
+          <rect x="158" y="96" width="38" height="22" rx="2" fill="#DC2626"/>
+          <rect x="55" y="72" width="38" height="22" rx="2" fill="#0284C7"/>
+          <rect x="96" y="72" width="38" height="22" rx="2" fill="#F59E0B"/>
+          <rect x="137" y="72" width="38" height="22" rx="2" fill="#0D9488"/>
+        </g>
+        <!-- Air Freight Plane Icon -->
+        <g transform="translate(745,55) rotate(-12)" fill="#E2E8F0">
+          <path d="M0,14 L38,10 L56,0 L62,2 L48,12 L74,12 L82,5 L87,6 L81,15 L87,22 L82,23 L74,17 L48,17 L62,28 L56,30 L38,19 L0,16 Z"/>
+        </g>
+        <!-- Top Pill -->
+        <rect x="36" y="24" width="540" height="28" rx="14" fill="rgba(255,255,255,0.10)" stroke="#5EEAD4" stroke-opacity="0.6"/>
+        <text x="54" y="42" fill="#FDE68A" font-family="Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0.8">THE EXECUTIVE MASTERCLASS &amp; OPERATIONS CONTROL TOWER • GLOBAL TRADE ACADEMY</text>
+        <!-- Main Title -->
+        <text x="36" y="108" fill="url(#goldGrad)" font-family="Arial, sans-serif" font-size="52" font-weight="900" letter-spacing="1">SUPPLYCHAIN</text>
+        <text x="36" y="164" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="52" font-weight="900" letter-spacing="1">COMMAND PRO</text>
+        <!-- Gold Subtitle Bar -->
+        <rect x="36" y="182" width="600" height="30" rx="5" fill="#D97706"/>
+        <text x="48" y="202" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" letter-spacing="0.4">FACT-BASED GLOBAL TRADE, STANDARD COSTING &amp; OPERATIONS PLAYBOOK</text>
+        <!-- Author & Credentials -->
+        <text x="36" y="238" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Venkateswara Rao Banday • Head of Operations, Supply Chain, Logistics &amp; Procurement</text>
+        <text x="36" y="258" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="12.5">MBA • PMP • PRINCE2 7 • PSM II • Lean Six Sigma GB • ITIL 4  |  30+ Years Experience (£1.7m+ / ₹20 Cr+ Verified Savings)</text>
+        <!-- Right Panel: 7 Core Operations Pillars Summary -->
+        <rect x="945" y="22" width="420" height="276" rx="10" fill="rgba(3,17,41,0.82)" stroke="#5EEAD4" stroke-opacity="0.45"/>
+        <text x="965" y="47" fill="#5EEAD4" font-family="Arial, sans-serif" font-size="13" font-weight="bold" letter-spacing="0.7">7 CORE FACT-BASED OPERATIONS PILLARS</text>
+        <g font-family="Arial, sans-serif" font-size="12">
+          <rect x="963" y="58" width="384" height="28" rx="5" fill="rgba(255,255,255,0.09)"/><text x="975" y="76" fill="#FDE68A" font-weight="bold">1. Pre-Trade Feasibility Gate</text><text x="1158" y="76" fill="#E2E8F0">Market • Competitor CIF • Terms</text>
+          <rect x="963" y="92" width="384" height="28" rx="5" fill="rgba(255,255,255,0.09)"/><text x="975" y="110" fill="#FDE68A" font-weight="bold">2. Universal Landed Costing</text><text x="1158" y="110" fill="#E2E8F0">EXW → FCA/FOB → CIF → DDP</text>
+          <rect x="963" y="126" width="384" height="28" rx="5" fill="rgba(255,255,255,0.09)"/><text x="975" y="144" fill="#FDE68A" font-weight="bold">3. JIT Procurement &amp; Buffer</text><text x="1158" y="144" fill="#E2E8F0">ROP Safety Stock • Zero Lock-Up</text>
+          <rect x="963" y="160" width="384" height="28" rx="5" fill="rgba(255,255,255,0.09)"/><text x="975" y="178" fill="#FDE68A" font-weight="bold">4. FX Cover &amp; USD Freight</text><text x="1158" y="178" fill="#E2E8F0">Save 1.5%–3.0% vs Liner FX</text>
+          <rect x="963" y="194" width="384" height="28" rx="5" fill="rgba(255,255,255,0.09)"/><text x="975" y="212" fill="#FDE68A" font-weight="bold">5. ISO 17712 Metal Seals</text><text x="1158" y="212" fill="#E2E8F0">Tanker &amp; Truck Anti-Theft SOP</text>
+          <rect x="963" y="228" width="384" height="28" rx="5" fill="rgba(255,255,255,0.09)"/><text x="975" y="246" fill="#FDE68A" font-weight="bold">6. Port &amp; Customs Execution</text><text x="1158" y="246" fill="#E2E8F0">T-72h BOE • 14–21 Free Days</text>
+          <rect x="963" y="262" width="384" height="28" rx="5" fill="rgba(255,255,255,0.09)"/><text x="975" y="280" fill="#FDE68A" font-weight="bold">7. High-Density WMS &amp; Lean</text><text x="1158" y="280" fill="#E2E8F0">ABC-XYZ • SAP S/4HANA • RFID</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-top">
+    <div style="flex:1 1 680px;">
+      <div class="badge-row" id="hero-badge-bar">
+        <button type="button" class="badge gold" data-tab="t-edu" title="Open A-to-Z Learning Academy">🌐 The Executive Masterclass &amp; A-to-Z Global Trade Academy</button>
+        <button type="button" class="badge" data-tab="t-gate" title="Open Pre-Trade Feasibility Gate">1. Pre-Trade Feasibility Gate</button>
+        <button type="button" class="badge" data-tab="t-cost" title="Open Universal Standard Costing">2. Universal Landed Costing</button>
+        <button type="button" class="badge" data-tab="t-proc" title="Open JIT & FX Optimization">3. JIT &amp; Direct USD Freight</button>
+        <button type="button" class="badge" data-tab="t-docs" title="Open EXIM Docs & CFS/ICD">4. EXIM Docs &amp; CFS/ICD/FOB</button>
+        <button type="button" class="badge" data-tab="t-sec" title="Open ISO 17712 Metal Seals SOP">5. ISO 17712 Metal Seals SOP</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px;">
+        <h1 style="font-size:32px;letter-spacing:-0.5px;margin:0;background:linear-gradient(90deg,#FBBF24,#FDE68A,#FFFFFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">SUPPLYCHAIN COMMAND PRO</h1>
+        <span style="background:rgba(217,119,6,0.28);border:1px solid #FBBF24;color:#FDE68A;padding:3px 10px;border-radius:6px;font-size:11.5px;font-weight:800;letter-spacing:0.5px;">30+ YEARS FIELD EXPERIENCE • £1.7M+ / ₹20 CR+ VERIFIED SAVINGS</span>
+      </div>
+      <p style="font-size:14.5px;color:#E2E8F0;margin-bottom:10px;">Fact-Based Global Trade, Universal EXIM Standard Costing, JIT Procurement, Port/Customs Execution &amp; High-Security Loss Prevention Playbook.</p>
+      <div class="hero-actions">
+        <a class="hero-btn primary" href="docs/SupplyChain_EXIM_Procurement_AtoZ_Master_Playbook.pdf" target="_blank">📄 A-to-Z Master Playbook (PDF)</a>
+        <a class="hero-btn" href="docs/SupplyChain_EXIM_Executive_Presentation.pptx" target="_blank">📊 Executive Slide Deck (PPTX)</a>
+        <a class="hero-btn" href="offline/supplychain_command_offline.xlsx" target="_blank">📗 Standard Costing &amp; FX Workbook (XLSX)</a>
+        <button class="hero-btn" type="button" onclick="window.print()">🖨 Print / Save Briefing</button>
+      </div>
+    </div>
+
+    <div class="author-box">
+      <strong>Venkateswara Rao Banday</strong>
+      <span>Head of Operations | Supply Chain, Logistics &amp; Procurement Leader</span>
+      <span>MBA • PMP • PRINCE2 7 • PSM II • Lean Six Sigma GB • ITIL 4</span>
+      <span>Right to Work: UK &amp; India (London Roles) | +44 7391 522993</span>
+      <div class="author-links">
+        <a href="https://www.linkedin.com/in/venkateswararao-banday" target="_blank">LinkedIn ↗</a>
+        <a href="https://venkatbanday.github.io/venkateswararao-banday-portfolio/" target="_blank">Portfolio ↗</a>
+        <a href="https://github.com/venkatbanday" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 Core Fact-Based Operations Pillars Showcase Strip -->
+  <div style="max-width:1440px;margin:16px auto 0;background:rgba(4,21,48,0.68);border:1px solid rgba(94,234,212,0.35);border-radius:10px;padding:12px 14px;">
+    <div style="font-size:11px;font-weight:800;letter-spacing:0.8px;color:#5EEAD4;text-transform:uppercase;margin-bottom:8px;">7 Core Fact-Based Operations Pillars (Click Any Pillar to Launch Module)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px;">
+      <button type="button" data-tab="t-gate" style="text-align:left;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:7px;padding:8px 10px;color:#fff;cursor:pointer;">
+        <div style="font-size:11.5px;font-weight:800;color:#FDE68A;">1. Pre-Trade Feasibility Gate</div>
+        <div style="font-size:11px;color:#CBD5E1;">Market Spec • Competitor CIF • Incoterms®</div>
+      </button>
+      <button type="button" data-tab="t-cost" style="text-align:left;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:7px;padding:8px 10px;color:#fff;cursor:pointer;">
+        <div style="font-size:11.5px;font-weight:800;color:#FDE68A;">2. Universal Landed Costing</div>
+        <div style="font-size:11px;color:#CBD5E1;">EXW → FCA/FOB → CFR/CIF → DDP</div>
+      </button>
+      <button type="button" data-tab="t-proc" style="text-align:left;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:7px;padding:8px 10px;color:#fff;cursor:pointer;">
+        <div style="font-size:11.5px;font-weight:800;color:#FDE68A;">3. JIT Procurement &amp; Buffer</div>
+        <div style="font-size:11px;color:#CBD5E1;">ROP Safety Stock • Zero Capital Lock-Up</div>
+      </button>
+      <button type="button" data-tab="t-proc" style="text-align:left;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:7px;padding:8px 10px;color:#fff;cursor:pointer;">
+        <div style="font-size:11.5px;font-weight:800;color:#FDE68A;">4. FX Cover &amp; USD Freight</div>
+        <div style="font-size:11px;color:#CBD5E1;">Save 1.5%–3.0% vs Liner FX Markup</div>
+      </button>
+      <button type="button" data-tab="t-sec" style="text-align:left;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:7px;padding:8px 10px;color:#fff;cursor:pointer;">
+        <div style="font-size:11.5px;font-weight:800;color:#FDE68A;">5. ISO 17712 Metal Seals</div>
+        <div style="font-size:11px;color:#CBD5E1;">Tanker &amp; Truck Anti-Theft SOP (-90% Claims)</div>
+      </button>
+      <button type="button" data-tab="t-docs" style="text-align:left;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:7px;padding:8px 10px;color:#fff;cursor:pointer;">
+        <div style="font-size:11.5px;font-weight:800;color:#FDE68A;">6. Port &amp; Customs Execution</div>
+        <div style="font-size:11px;color:#CBD5E1;">T-72h BOE • 14–21 VOCC Free Days</div>
+      </button>
+      <button type="button" data-tab="t-edu" style="text-align:left;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:7px;padding:8px 10px;color:#fff;cursor:pointer;">
+        <div style="font-size:11.5px;font-weight:800;color:#FDE68A;">7. High-Density WMS &amp; Lean</div>
+        <div style="font-size:11px;color:#CBD5E1;">ABC-XYZ Slotting • SAP S/4HANA • RFID</div>
+      </button>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-card"><div class="val">£1.7m+ (₹20 Cr+)</div><div class="lbl">Verified Cumulative Cost Savings</div></div>
+    <div class="kpi-card"><div class="val">6 Yrs / £420k+</div><div class="lbl">Zero Liner Detention at Port</div></div>
+    <div class="kpi-card"><div class="val">500+ Boxes / 3d</div><div class="lbl">Peak Surge Container Destuffing</div></div>
+    <div class="kpi-card"><div class="val">-90% Claims</div><div class="lbl">Metal Seals &amp; Tanker Theft Control</div></div>
+    <div class="kpi-card"><div class="val">1.5%–3.0% FX Saved</div><div class="lbl">Paying Ocean Freight in Direct USD</div></div>
+    <div class="kpi-card"><div class="val">+40% Cap / -36 FTE</div><div class="lbl">WMS, RFID &amp; Manpower Redesign</div></div>
+  </div>
+</header>
+
+<nav class="nav-wrap">
+  <div class="nav-tabs" id="main-tab-bar">
+    <button type="button" class="tab-btn active" data-tab="t-gate">1. Pre-Trade Feasibility &amp; Competitor Gate</button>
+    <button type="button" class="tab-btn" data-tab="t-cost">2. Universal Export/Import Standard Costing</button>
+    <button type="button" class="tab-btn" data-tab="t-proc">3. JIT Procurement, FX Cover &amp; USD Freight</button>
+    <button type="button" class="tab-btn" data-tab="t-docs">4. EXIM Docs, HS Codes &amp; CFS/ICD/FOB</button>
+    <button type="button" class="tab-btn" data-tab="t-sec">5. Vehicle, Tanker, Metal Seals &amp; Claims</button>
+    <button type="button" class="tab-btn" data-tab="t-edu">6. A-to-Z Learning Academy &amp; Case Studies</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: PRE-TRADE FEASIBILITY, COMPETITOR STUDY & STRENGTH MATRIX -->
+  <section id="t-gate" class="panel active">
+    <div class="alert-box blue">
+      <strong>FACT-BASED TRADE RULE — NEVER ENTER AN EXPORT OR IMPORT TRANSACTION BLINDLY:</strong><br/>
+      Trading without a structured feasibility study or complete landed costing almost always results in hidden margin erosion, customs rejections, or working-capital traps. Before signing any export or import contract, complete the <strong>5-Pillar Pre-Trade Decision Matrix</strong> below.
+    </div>
+
+    <div class="card">
+      <h2>5-Pillar Pre-Decision Study Framework (Mandatory Before Any Export or Import)</h2>
+      <p class="sub">Fact-based due diligence required across Product-Market Fit, Competitor Benchmarking, Buying/Selling Terms, Core Strengths, and Regulatory/Cost Feasibility.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:190px;">Study Pillar</th>
+              <th>Key Questions to Verify on Facts</th>
+              <th>Data Sources &amp; Verification Method</th>
+              <th>Go / No-Go Decision Gate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Market &amp; Demand Study</strong></td>
+              <td>What exact grade, specification, moisture/purity, shelf-life, and retail/bulk pack size does the target market buy? Are local buyers price-driven or brand-driven?</td>
+              <td>Customs import/export trade databases, retail shelf audits, distributor interviews, and historical HS-code volume trends.</td>
+              <td><strong>GO</strong> only when product spec &amp; pack size match verified buyer demand.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Competitor &amp; Price Benchmark</strong></td>
+              <td>Who are the top 5 incumbent suppliers? What are their CIF landed prices, credit terms, packaging formats, and brand strengths?</td>
+              <td>Bill of Lading / customs intelligence, port arrival data, wholesale market quotes, and competitor landed-cost reverse engineering.</td>
+              <td><strong>GO</strong> only if your net CIF price beats or matches incumbent landed cost at target margin.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Buying &amp; Selling Terms (Incoterms® 2020 &amp; Payment)</strong></td>
+              <td>Are we buying EXW/FCA/FOB and selling FOB/CFR/CIF/DDP? What is the payment security (Irrevocable Confirmed LC, Advance TT, CAD, or insured Open Account)?</td>
+              <td>ICC Incoterms® 2020 risk/cost matrix, bank LC credit check, and ECGC / trade credit insurance underwriting.</td>
+              <td><strong>NO-GO</strong> on unsecured credit to unverified buyers; mandate LC or advance for pilot shipments.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Our Core Operational Strengths</strong></td>
+              <td>Where is our unfair advantage? Direct source/mill proximity, closer gateway port routing, VOCC shipping line contracts (14–21 free days), in-house QC lab, or CHA rate advantage?</td>
+              <td>Internal supply-chain cost audit: compare your inland haulage, port THC, CHA fees, and procurement rates against industry averages.</td>
+              <td>Leverage verifiable cost/lead-time strengths in pricing; outsource weak legs to specialist partners.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Regulatory, Duty &amp; FX Feasibility</strong></td>
+              <td>What are the exact HS Code tariffs, FTA/CEPA duty exemptions, mandatory destination certificates (Phyto, Fumigation, FSSAI, BIS, CE), and FX volatility risks?</td>
+              <td>Official customs tariff schedules, CHA pre-shipment compliance check, and bank forward FX quotes.</td>
+              <td><strong>NO-GO</strong> if destination bans re-export on non-compliance without 100% load-port certification.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pre-Trade Go / No-Go Readiness Scorecard (Interactive Fact Check)</h2>
+      <p class="sub">Tick every verified fact before committing working capital to any new import or export trade.</p>
+      <div id="pretrade-checklist"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: UNIVERSAL EXPORT/IMPORT STANDARD COSTING -->
+  <section id="t-cost" class="panel">
+    <div class="card">
+      <h2>Universal Export &amp; Import Standard Landed Costing Engine (Any Product / Any Port)</h2>
+      <p class="sub">Standardized, fact-based costing architecture applicable to <strong>any commodity, manufactured good, FMCG, or industrial cargo</strong> across Export (EXW → FCA → FOB → CFR → CIF) and Import (FOB → CIF → Assessable Value → BCD/IGST → DDP Warehouse).</p>
+
+      <div class="form-row">
+        <div>
+          <label>Trade Direction</label>
+          <select id="sc-dir">
+            <option value="export">EXPORT (Origin Plant → FOB → CIF Destination)</option>
+            <option value="import">IMPORT (Origin FOB → CIF Port → Customs Duty → DDP Warehouse)</option>
+          </select>
+        </div>
+        <div><label>Shipment Volume (MT or Units)</label><input type="number" id="sc-qty" value="25" /></div>
+        <div><label>Ex-Works / Base Product Cost (Local / Unit)</label><input type="number" id="sc-base" value="33000" /></div>
+        <div><label>Packaging, Labeling &amp; Inspection (Total)</label><input type="number" id="sc-pkg" value="18500" /></div>
+        <div><label>Inland + CFS/ICD + CHA + Origin THC (Total)</label><input type="number" id="sc-org" value="22500" /></div>
+        <div><label>Ocean / Air Main Freight (USD Total)</label><input type="number" id="sc-frt" value="650" /></div>
+        <div><label>Marine Insurance (% of CIF Value)</label><input type="number" id="sc-ins" value="0.25" step="0.05" /></div>
+        <div><label>FX Rate (Local Currency per 1 USD)</label><input type="number" id="sc-fx" value="84.50" step="0.1" /></div>
+        <div><label>Import Duty (%) OR Export Incentive (%)</label><input type="number" id="sc-tax" value="2.0" step="0.5" /></div>
+        <div><label>Target Net Profit Margin (%)</label><input type="number" id="sc-margin" value="8.0" step="0.5" /></div>
+      </div>
+
+      <div class="result-banner" id="std-cost-res"></div>
+    </div>
+
+    <div class="card">
+      <h2>Standard Costing Breakdown &amp; Why Incomplete Costing Causes Trading Losses</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cost Layer</th><th>Standard Cost Components Included</th><th>Common Costing Blind Spots That Wipe Out Profit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Ex-Works (EXW) Cost</strong></td><td>Raw material/ex-factory price, quality grading/sorting, wastage/shrinkage allowance, and primary packaging.</td><td>Ignoring moisture/weight shrinkage (1–2%) or special export-grade labeling/palletization costs.</td></tr>
+            <tr><td><strong>2. FCA / FOB Origin Cost</strong></td><td>Inland haulage, CFS stuffing, CHA customs clearance, origin THC, BL fees, fumigation/testing, and pre-shipment inspection.</td><td>Using NVOCC forwarders with hidden origin add-ons or failing to account for container detention/port storage buffers.</td></tr>
+            <tr><td><strong>3. CFR / CIF International Cost</strong></td><td>International ocean/air freight (paid directly in USD) + ICC(A) All-Risk marine cargo insurance (110% CIF).</td><td>Paying freight in local currency at inflated liner conversion rates (+1.5% to +3% FX loss) or omitting war/SRCC risk clauses.</td></tr>
+            <tr><td><strong>4. DDP / Landed Warehouse Cost</strong></td><td>Destination port THC, customs duty (BCD + SWS + IGST/VAT), destination CHA, inland delivery, working-capital interest, and FX hedge cost.</td><td>Quoting DDP without verifying HS Code duty rates, FTA Certificate of Origin eligibility, or 30–60 day receivable financing cost.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: JIT PROCUREMENT, FX COVER & PAYING OCEAN FREIGHT IN USD -->
+  <section id="t-proc" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Why Buying Material Too Early Incurs Hidden Losses (JIT + Buffer Model)</h2>
+        <p class="sub"><strong>Fact-Based Principle:</strong> Procuring bulk material months in advance locks up cash, incurs warehousing/handling/insurance costs, and exposes inventory to price drops, moisture/spoilage, and obsolescence. Purchase strictly when required via scheduled JIT call-offs while holding a calculated <em>Anti-Shutdown Safety Buffer</em>.</p>
+        <div class="form-row">
+          <div><label>Daily Consumption (Units/MT)</label><input type="number" id="p-daily" value="45" /></div>
+          <div><label>Replenishment Lead Time (Days)</label><input type="number" id="p-lead" value="12" /></div>
+          <div><label>Critical Delay Buffer (Days)</label><input type="number" id="p-delay" value="4" /></div>
+          <div><label>Unit Material Cost (£ / $)</label><input type="number" id="p-price" value="380" /></div>
+          <div><label>Annual Holding + Shrinkage + Interest (%)</label><input type="number" id="p-hold" value="16" /></div>
+          <div><label>Early Advance Buy Horizon (Days)</label><input type="number" id="p-early" value="60" /></div>
+        </div>
+        <div class="result-banner" id="jit-res"></div>
+      </div>
+
+      <div class="card">
+        <h2>FX Forward Cover &amp; Direct USD Freight Payment Advantage</h2>
+        <p class="sub"><strong>Fact-Based Treasury Rule:</strong> Always pay ocean freight to shipping lines directly in <strong>USD (or invoice currency)</strong> rather than local currency—liners apply a <strong>1.5% to 3.0% FX conversion markup</strong> over interbank/bank rates. Simultaneously lock export/import margins with Bank Forward Cover.</p>
+        <div class="form-row">
+          <div><label>Ocean Freight Bill (USD)</label><input type="number" id="frt-usd" value="45000" /></div>
+          <div><label>Your Bank Spot/EEFC Rate (INR/USD)</label><input type="number" id="fx-bank" value="84.30" step="0.05" /></div>
+          <div><label>Shipping Line Local Currency Rate (INR/USD)</label><input type="number" id="fx-liner" value="86.40" step="0.05" /></div>
+          <div><label>Export/Import Trade Exposure (USD)</label><input type="number" id="fx-usd" value="250000" /></div>
+          <div><label>Bank Forward Booked Rate (INR/USD)</label><input type="number" id="fx-fwd" value="84.95" step="0.05" /></div>
+          <div><label>Unhedged Adverse Rate (INR/USD)</label><input type="number" id="fx-bad" value="83.10" step="0.05" /></div>
+        </div>
+        <div class="result-banner" id="fx-res"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Fact-Based Comparison: Advance Bulk Buying vs. Disciplined JIT + Critical Buffer</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cost / Risk Dimension</th><th>Buying Material Well in Advance (Unplanned Bulk)</th><th>Disciplined JIT Call-Off + Anti-Shutdown Buffer</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Working Capital &amp; Interest</strong></td><td>High cash lock-up; 10%–14% p.a. overdraft/opportunity cost on idle stock.</td><td>Minimal cash tied up; supplier credit (30–45d) aligns with production &amp; sales realization.</td></tr>
+            <tr><td><strong>Storage, Handling &amp; Insurance</strong></td><td>Extra rented warehouse space, double handling, pest control &amp; stock insurance premiums.</td><td>Direct-to-line/dock receipt; zero external overflow warehousing required.</td></tr>
+            <tr><td><strong>Quality &amp; Price Risk</strong></td><td>Moisture gain, caking, shelf-life expiry, and write-downs if market commodity prices fall.</td><td>Fresh stock rotation (FIFO/FEFO) and quarterly rate contracts with index-linked adjustment clauses.</td></tr>
+            <tr><td><strong>Plant Continuity</strong></td><td>High inventory does not guarantee availability if critical Class-A/spares are missed.</td><td>Ring-fenced safety buffer calculated on exact lead-time variance guarantees zero plant shutdown.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: EXIM DOCS, HS CODES & CFS/ICD/FOB -->
+  <section id="t-docs" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Export Documentation Master Checklist (Pre-Shipment to LC Realization)</h2>
+        <p class="sub">Complete documentary compliance for clean customs Let Export Order (LEO) and bank negotiation.</p>
+        <div id="exp-doc-list"></div>
+      </div>
+      <div class="card">
+        <h2>Import Documentation Master Checklist (T-72h Pre-Arrival Gate)</h2>
+        <p class="sub">File 72 hours before vessel arrival to eliminate port demurrage and container detention.</p>
+        <div id="imp-doc-list"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Core Logistics &amp; International Trade Architecture (CFS, ICD, C&amp;F, Incoterms® 2020, HS Codes)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Concept / Term</th><th>Operational Definition</th><th>Cost &amp; Risk Allocation</th><th>Fact-Based Optimization Lever</th></tr></thead>
+          <tbody>
+            <tr><td><strong>CFS (Container Freight Station)</strong></td><td>Off-dock customs-bonded yard for stuffing/destuffing containers, palletizing, and customs examination.</td><td>Exporter (Export CFS) / Importer (Import CFS)</td><td>Use <strong>Factory/Warehouse On-Wheel Stuffing</strong> to skip CFS unloading/reloading and save ₹3,000–₹6,500/box.</td></tr>
+            <tr><td><strong>ICD (Inland Container Depot)</strong></td><td>Rail-linked inland dry port enabling local customs clearance away from gateway seaports.</td><td>Shipper / Consignee per BL port of discharge</td><td>Benchmark ICD rail freight + handling against direct seaport road haulage + VOCC free days.</td></tr>
+            <tr><td><strong>C&amp;F Agent (Carrying &amp; Forwarding)</strong></td><td>Regional distribution partner managing storage, invoicing, statutory compliance, and local dispatch.</td><td>Principal (Variable commission + SLA KPIs)</td><td>Convert fixed-lease regional warehouses into <strong>bank-guaranteed variable C&amp;F depots</strong> (-35% fixed cost).</td></tr>
+            <tr><td><strong>FCA vs. FOB (Incoterms® 2020)</strong></td><td>Under FCA, risk transfers upon handover to buyer's carrier; under FOB (sea bulk/breakbulk), risk transfers once loaded on board vessel.</td><td>Buyer pays main freight &amp; insurance; Seller clears export customs.</td><td>Use <strong>FCA</strong> for containerized cargo (per ICC guidance) so risk transfers cleanly at terminal/carrier gate.</td></tr>
+            <tr><td><strong>CIF vs. CIP (Incoterms® 2020)</strong></td><td>Seller pays freight &amp; insurance to destination; CIF requires minimum ICC(C) cover (upgrade to ICC-A), while CIP requires ICC(A) All-Risk cover.</td><td>Risk transfers at origin handover/loading; Seller funds main carriage &amp; insurance.</td><td>Quote CIF/CIP when your VOCC freight contracts beat buyer's rates; always insure at 110% value.</td></tr>
+            <tr><td><strong>HS Code &amp; Duty Structure</strong></td><td>Harmonized System 6–10 digit tariff classification determining Basic Customs Duty (BCD), IGST/VAT, FTA concessions &amp; RoDTEP incentives.</td><td>Importer pays import duties; Exporter claims RoDTEP/Drawback.</td><td>Validate HS classification &amp; Certificate of Origin (FTA/CEPA) before quoting landed prices.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: VEHICLE, TANKER, METAL SEALS & INSURANCE CLAIMS -->
+  <section id="t-sec" class="panel">
+    <div class="alert-box red">
+      <strong>LOSS-PREVENTION MANDATE — HEAVY-DUTY METAL SEALS VS. PLASTIC SEALS &amp; STAGED ACCIDENT DETECTION:</strong><br/>
+      Tamperable plastic seals can be heated, opened, and re-glued without trace, enabling organized transit pilferage. Rogue drivers/syndicates also stage fake tanker breakdowns or overturns after siphoning liquid cargo to disguise theft as accidental spillage. Enforce serialized <strong>ISO 17712 High-Security Metal Bolt/Cable Seals</strong>, calibrated weighbridges, compartment dip-gauges, and live GPS geofencing on every dispatch.
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>1. Tanker Loading, Metal Sealing &amp; Anti-Theft SOP (-90% Claims)</h2>
+        <p class="sub">Mandatory operational controls for bulk liquid tankers.</p>
+        <div id="tanker-checklist"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Container 7-Point Inspection, Loading &amp; ISO 17712 Bolt Sealing</h2>
+        <p class="sub">Prevents moisture ingress, customs hold-ups, and mid-transit pilferage.</p>
+        <div id="cont-sec-checklist"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>3. Truck Fitness, Loading &amp; Double Waterproof Tarpaulin SOP</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Step</th><th>Mandatory Vehicle &amp; Tarpaulin Standard</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Vehicle &amp; GPS Gate Check</strong></td><td>Verify RC, fitness, insurance, driver license/ID, and live GPS ping before entry.</td></tr>
+              <tr><td><strong>2. Clean Bed &amp; Dunnage</strong></td><td>Sweep cargo bed; remove protruding nails/oil; lay clean dunnage/kraft paper barrier.</td></tr>
+              <tr><td><strong>3. Balanced Interlocked Loading</strong></td><td>Distribute axle weight evenly; interlock bags/cartons tightly; zero tailboard overhang.</td></tr>
+              <tr><td><strong>4. Double Waterproof Tarpaulin</strong></td><td>Cover with <strong>two layers of heavy-duty waterproof tarpaulins</strong> overlapping rear-to-front; tie with single continuous rope sealed at ends with serialized metal seals.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. 7-Step Marine &amp; Transit Insurance Claim Preservation Protocol</h2>
+        <p class="sub">Protects full financial recovery whenever shortage, damage, or accident occurs.</p>
+        <div id="ins-checklist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: A-TO-Z LEARNING ACADEMY & CASE STUDIES -->
+  <section id="t-edu" class="panel">
+    <div class="card">
+      <h2>A-to-Z Supply Chain, Warehouse, Logistics, Procurement &amp; EXIM Knowledge Base</h2>
+      <p class="sub">Searchable educational encyclopedia for students, analysts, and operations professionals.</p>
+      <div class="form-row">
+        <div><label>Search Any Supply Chain, WMS, Procurement, or EXIM Term</label><input type="text" id="az-search" placeholder="Type FOB, FCA, CFS, ICD, WMS, ABC, JIT, FX, RoDTEP, Metal Seal, Demurrage..." /></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:70px;">Key</th><th style="width:250px;">Concept / Domain</th><th>Fact-Based Practical Definition &amp; Application</th></tr></thead>
+          <tbody id="az-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Practical Trade Case Study: Applying the 5-Pillar Study (e.g., UAE / Dubai &amp; West Africa Exports)</h2>
+      <div class="grid-2">
+        <div class="alert-box green">
+          <strong>Verified Market Facts &amp; Strengths</strong>
+          <ul style="padding-left:18px; margin-top:6px;">
+            <li><strong>Competitor &amp; Channel Insight:</strong> Jebel Ali &amp; Sharjah SAIF Zone distributors supply 600+ UAE retail stores and re-export to West Africa. Incumbents win through buyer-branded packaging (e.g., 40 lb / 18.16 kg non-woven bags for retail; 25/50 kg PP bags for bulk re-export).</li>
+            <li><strong>Operational Strength Lever:</strong> Direct East Coast port routing + VOCC contracts (14–21 free days) + factory/mill on-wheel stuffing eliminates inland cross-country rail cost and CFS double handling.</li>
+          </ul>
+        </div>
+        <div class="alert-box amber">
+          <strong>Commercial Risks &amp; Fact-Based Safeguards</strong>
+          <ul style="padding-left:18px; margin-top:6px;">
+            <li><strong>Zero Re-Export Rule:</strong> UAE customs orders mandatory destruction of infested or moisture-damaged cargo with zero re-export option—making pre-shipment fumigation, silica gel, kraft paper, and third-party load-port inspection (SGS/Cotecna) mandatory.</li>
+            <li><strong>Pilot &amp; Payment Discipline:</strong> Validate landed costs and buyer integrity with <strong>1–2 trial containers</strong> on confirmed LC or advance payment before scaling credit or registering local brands.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Curated Video Masterclasses for Self-Paced Supply Chain &amp; EXIM Learning</h2>
+      <div class="grid-3">
+        <div class="vid-card">
+          <h4>1. Incoterms® 2020 Masterclass (EXW, FCA, FOB, CIF, DDP)</h4>
+          <p>Exact cost, insurance, customs, and risk transfer points for containerized and bulk international shipments.</p>
+          <a class="btn navy" href="https://www.youtube.com/results?search_query=Incoterms+2020+explained+FCA+FOB+CIF+DDP+supply+chain" target="_blank">▶ Watch Masterclass ↗</a>
+        </div>
+        <div class="vid-card">
+          <h4>2. Export-Import Costing, HS Codes &amp; Customs Duties</h4>
+          <p>How to build standard FOB/CIF landed cost sheets, classify HS codes, and apply FTA duty exemptions.</p>
+          <a class="btn blue" href="https://www.youtube.com/results?search_query=export+import+landed+costing+HS+code+customs+duty+FOB+CIF" target="_blank">▶ Watch Costing &amp; Tariff Guide ↗</a>
+        </div>
+        <div class="vid-card">
+          <h4>3. Port Operations, CFS, ICD &amp; Demurrage Prevention</h4>
+          <p>End-to-end container lifecycle across VOCC shipping lines, customs brokers (CHA), CFS yards, and port terminals.</p>
+          <a class="btn teal" href="https://www.youtube.com/results?search_query=container+shipping+CFS+ICD+demurrage+detention+customs+clearance" target="_blank">▶ Watch Port &amp; EXIM Ops ↗</a>
+        </div>
+        <div class="vid-card">
+          <h4>4. Warehouse Management (WMS), ABC Slotting &amp; Lean 5S</h4>
+          <p>Optimizing storage density, fast-moving SKU pick paths, RFID/FIFO inventory accuracy, and shift productivity.</p>
+          <a class="btn amber" href="https://www.youtube.com/results?search_query=warehouse+management+system+ABC+slotting+lean+5S+inventory+accuracy" target="_blank">▶ Watch WMS Masterclass ↗</a>
+        </div>
+        <div class="vid-card">
+          <h4>5. Strategic Procurement, JIT &amp; FX Forward Hedging</h4>
+          <p>Preventing excess working-capital lock-up with JIT call-offs while hedging currency exposure via bank forwards.</p>
+          <a class="btn navy" href="https://www.youtube.com/results?search_query=strategic+procurement+JIT+safety+stock+foreign+exchange+forward+hedging" target="_blank">▶ Watch Procurement &amp; FX ↗</a>
+        </div>
+        <div class="vid-card">
+          <h4>6. ISO 17712 Metal Seals &amp; Cargo Loss Prevention</h4>
+          <p>Securing containers, bulk tankers, and open trucks against pilferage, seal tampering, and transit damage.</p>
+          <a class="btn teal" href="https://www.youtube.com/results?search_query=ISO+17712+high+security+container+seals+cargo+loss+prevention" target="_blank">▶ Watch Loss Prevention ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Safe Storage Wrapper (works even in sandboxed/file:// environments)
+  const memStore = {};
+  function getSaved(key) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : (memStore[key] || {});
+    } catch (e) {
+      return memStore[key] || {};
+    }
+  }
+  function setSaved(key, obj) {
+    memStore[key] = obj;
+    try {
+      window.localStorage.setItem(key, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  // Unified Tab Activation (works from Hero Badges, Sticky Nav Tabs, and URL Hash)
+  function activateTab(targetId, shouldScroll) {
+    if (!targetId) return;
+    const panel = document.getElementById(targetId);
+    if (!panel) return;
+    document.querySelectorAll(".panel").forEach(function (p) {
+      p.classList.remove("active");
+    });
+    document.querySelectorAll(".tab-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-tab") === targetId);
+    });
+    panel.classList.add("active");
+    if (shouldScroll) {
+      const nav = document.querySelector(".nav-wrap");
+      if (nav) nav.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    const trigger = ev.target.closest("[data-tab]");
+    if (!trigger) return;
+    const targetId = trigger.getAttribute("data-tab");
+    const isHeroBadge = !!trigger.closest(".hero");
+    activateTab(targetId, isHeroBadge);
+  });
+
+  // 1. Universal Standard Costing Calculator
+  function calcStdCost() {
+    const dir = document.getElementById("sc-dir").value;
+    const qty = parseFloat(document.getElementById("sc-qty").value) || 1;
+    const base = parseFloat(document.getElementById("sc-base").value) || 0;
+    const pkg = parseFloat(document.getElementById("sc-pkg").value) || 0;
+    const org = parseFloat(document.getElementById("sc-org").value) || 0;
+    const frtUsd = parseFloat(document.getElementById("sc-frt").value) || 0;
+    const insPct = (parseFloat(document.getElementById("sc-ins").value) || 0) / 100;
+    const fx = parseFloat(document.getElementById("sc-fx").value) || 84.5;
+    const taxPct = (parseFloat(document.getElementById("sc-tax").value) || 0) / 100;
+    const marginPct = (parseFloat(document.getElementById("sc-margin").value) || 0) / 100;
+
+    const exwTotalLocal = (base * qty) + pkg;
+    const fobTotalLocal = exwTotalLocal + org;
+    const fobUnitUsd = (fobTotalLocal / qty) / fx;
+    const frtUnitUsd = frtUsd / qty;
+    const cifBeforeInsUsd = fobUnitUsd + frtUnitUsd;
+    const insUnitUsd = cifBeforeInsUsd * 1.1 * insPct;
+    const grossCifUnitUsd = cifBeforeInsUsd + insUnitUsd;
+
+    const out = document.getElementById("std-cost-res");
+    if (!out) return;
+
+    if (dir === "export") {
+      const incentiveUsd = fobUnitUsd * taxPct;
+      const netCifUnitUsd = grossCifUnitUsd - incentiveUsd;
+      const sellingCifUsd = netCifUnitUsd * (1 + marginPct);
+      out.innerHTML =
+        '<div class="metric"><strong>$' + fobUnitUsd.toFixed(2) + ' / Unit</strong><span>Standard FOB Origin Cost</span></div>' +
+        '<div class="metric"><strong>$' + grossCifUnitUsd.toFixed(2) + ' / Unit</strong><span>Gross CIF Destination Cost</span></div>' +
+        '<div class="metric"><strong style="color:#15803D;">$' + netCifUnitUsd.toFixed(2) + ' / Unit</strong><span>Net CIF Cost (After ' + (taxPct * 100).toFixed(1) + '% Export Incentive)</span></div>' +
+        '<div class="metric"><strong style="color:#0B5ED7;">$' + sellingCifUsd.toFixed(2) + ' / Unit</strong><span>Target CIF Quote (' + (marginPct * 100).toFixed(1) + '% Net Margin)</span></div>';
+    } else {
+      const dutyUsd = grossCifUnitUsd * taxPct;
+      const landedDdpUnitUsd = grossCifUnitUsd + dutyUsd;
+      const landedDdpLocal = landedDdpUnitUsd * fx;
+      const targetResaleLocal = landedDdpLocal * (1 + marginPct);
+      out.innerHTML =
+        '<div class="metric"><strong>$' + grossCifUnitUsd.toFixed(2) + ' / Unit</strong><span>Assessable CIF Port Value</span></div>' +
+        '<div class="metric"><strong>$' + dutyUsd.toFixed(2) + ' / Unit</strong><span>Customs Duty &amp; Tax (' + (taxPct * 100).toFixed(1) + '%)</span></div>' +
+        '<div class="metric"><strong style="color:#15803D;">$' + landedDdpUnitUsd.toFixed(2) + ' / Unit</strong><span>Total Landed DDP Cost (Local: ' + Math.round(landedDdpLocal).toLocaleString() + ')</span></div>' +
+        '<div class="metric"><strong style="color:#0B5ED7;">' + Math.round(targetResaleLocal).toLocaleString() + ' Local</strong><span>Min Resale Price (' + (marginPct * 100).toFixed(1) + '% Margin)</span></div>';
+    }
+  }
+
+  ["sc-dir", "sc-qty", "sc-base", "sc-pkg", "sc-org", "sc-frt", "sc-ins", "sc-fx", "sc-tax", "sc-margin"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", calcStdCost);
+      el.addEventListener("change", calcStdCost);
+    }
+  });
+
+  // 2. JIT vs Early Advance Buy Loss Calculator
+  function calcJIT() {
+    const daily = parseFloat(document.getElementById("p-daily").value) || 0;
+    const lead = parseFloat(document.getElementById("p-lead").value) || 0;
+    const delay = parseFloat(document.getElementById("p-delay").value) || 0;
+    const price = parseFloat(document.getElementById("p-price").value) || 0;
+    const hold = (parseFloat(document.getElementById("p-hold").value) || 0) / 100;
+    const earlyDays = parseFloat(document.getElementById("p-early").value) || 60;
+
+    const safetyStock = Math.ceil(daily * delay);
+    const rop = Math.ceil((daily * lead) + safetyStock);
+    const earlyExcessUnits = Math.max(0, (daily * earlyDays) - safetyStock);
+    const excessCapitalLocked = earlyExcessUnits * price;
+    const avoidableAnnualLoss = excessCapitalLocked * hold;
+
+    const out = document.getElementById("jit-res");
+    if (!out) return;
+    out.innerHTML =
+      '<div class="metric"><strong>' + safetyStock.toLocaleString() + ' units</strong><span>Critical Anti-Shutdown Buffer (' + delay + 'd)</span></div>' +
+      '<div class="metric"><strong>' + rop.toLocaleString() + ' units</strong><span>MRP Reorder Point (ROP)</span></div>' +
+      '<div class="metric"><strong style="color:#B91C1C;">' + Math.round(excessCapitalLocked).toLocaleString() + '</strong><span>Capital Locked if Bought ' + earlyDays + 'd Early</span></div>' +
+      '<div class="metric"><strong style="color:#15803D;">' + Math.round(avoidableAnnualLoss).toLocaleString() + ' / yr</strong><span>Carrying/Shrinkage Loss Saved via JIT</span></div>';
+  }
+
+  ["p-daily", "p-lead", "p-delay", "p-price", "p-hold", "p-early"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", calcJIT);
+  });
+
+  // 3. FX Cover & USD Freight Savings Calculator
+  function calcFX() {
+    const frtUsd = parseFloat(document.getElementById("frt-usd").value) || 0;
+    const bankRate = parseFloat(document.getElementById("fx-bank").value) || 0;
+    const linerRate = parseFloat(document.getElementById("fx-liner").value) || 0;
+    const usd = parseFloat(document.getElementById("fx-usd").value) || 0;
+    const fwd = parseFloat(document.getElementById("fx-fwd").value) || 0;
+    const bad = parseFloat(document.getElementById("fx-bad").value) || 0;
+
+    const freightFxSaved = frtUsd * Math.max(0, linerRate - bankRate);
+    const tradeHedgeSaved = usd * Math.max(0, fwd - bad);
+
+    const out = document.getElementById("fx-res");
+    if (!out) return;
+    out.innerHTML =
+      '<div class="metric"><strong style="color:#15803D;">+₹' + Math.round(freightFxSaved).toLocaleString() + '</strong><span>Saved Paying Freight in Direct USD vs Liner FX</span></div>' +
+      '<div class="metric"><strong style="color:#15803D;">+₹' + Math.round(tradeHedgeSaved).toLocaleString() + '</strong><span>Trade Margin Protected via Forward FX Cover</span></div>' +
+      '<div class="metric"><strong style="color:#0B5ED7;">+₹' + Math.round(freightFxSaved + tradeHedgeSaved).toLocaleString() + '</strong><span>Total Combined FX &amp; Freight Gain</span></div>';
+  }
+
+  ["frt-usd", "fx-bank", "fx-liner", "fx-usd", "fx-fwd", "fx-bad"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", calcFX);
+  });
+
+  // 4. Interactive Checklists
+  const listStore = {
+    chk_pretrade: [
+      "1. Market & Spec Study Verified: Target grade, moisture/purity, shelf-life, and exact retail/bulk pack size confirmed against buyer demand.",
+      "2. Competitor Benchmark Complete: Top 5 competitors' CIF landed prices, credit terms, and packaging formats analyzed.",
+      "3. Buying & Selling Incoterms® 2020 Aligned: Exact risk transfer (FCA/FOB vs CIF/CIP/DDP) and payment security (Confirmed LC / Advance TT) locked.",
+      "4. Core Strength Advantage Confirmed: Quantified our edge in source proximity, port routing, CHA rates, or VOCC free days (14–21 days).",
+      "5. Complete Standard Costing & FX Cover Locked: Full EXW → CIF/DDP sheet validated, ocean freight set for direct USD payment, and FX forward cover booked."
+    ],
+    chk_exp_docs: [
+      "1. Proforma Invoice & Signed Sales Contract / Irrevocable Confirmed Letter of Credit (LC)",
+      "2. Commercial Invoice & Detailed Packing List (Net Wt, Gross Wt, Package Count, Batch/Lot Nos.)",
+      "3. Electronic Shipping Bill & Customs Let Export Order (LEO)",
+      "4. Master Bill of Lading (VOCC BL / Seaway Bill) or Air Waybill (AWB)",
+      "5. Certificate of Origin (Preferential FTA/CEPA or Chamber of Commerce Non-Preferential)",
+      "6. Phytosanitary, Fumigation & Health/Quality Certificates (SGS / Cotecna / Intertek)",
+      "7. Marine Cargo Insurance Certificate (ICC-A All-Risk at 110% CIF Value)"
+    ],
+    chk_imp_docs: [
+      "1. T-72h Pre-Arrival Master Bill of Lading (BL) & Shipping Line Arrival Notice",
+      "2. Commercial Invoice, Packing List & Direct USD Freight Receipt for Customs Valuation",
+      "3. Certificate of Origin (to claim FTA/CEPA preferential Basic Customs Duty exemption)",
+      "4. Advance Bill of Entry (BOE) filed via CHA with verified 8-digit HS Code & IGST",
+      "5. Regulatory NOCs (FSSAI, Plant Quarantine, BIS, WPC, or Drug Controller as applicable)",
+      "6. Shipping Line Delivery Order (DO) & Empty Container Return Yard Allocation"
+    ],
+    chk_tanker: [
+      "1. Pre-Load Inspection: Verify clean, dry, odour-free compartments and valid tank calibration chart.",
+      "2. Calibrated Weighbridge & Flowmeter: Record empty tare weight and load exact batch weight.",
+      "3. Compartment Dip-Gauge Check: Measure dip/ullage height in witness of driver and security officer.",
+      "4. HEAVY-DUTY METAL SEALS ONLY (ZERO PLASTIC SEALS): Lock every manhole dome, bottom valve, and sample cock with serialized high-tensile steel bolt/cable metal seals; log seal numbers & photos.",
+      "5. GPS Geofencing & Anti-Fake-Accident Response: Track route live; if breakdown/overturn is reported, dispatch independent surveyor within 2 hours to dip-test residual cargo and inspect seals."
+    ],
+    chk_cont_sec: [
+      "1. 7-Point Container Inspection: Undercarriage, outside/inside walls, floor (no light leaks), roof, door gaskets, and CSC safety plate.",
+      "2. Moisture & Cargo Protection: Kraft paper lining + silica gel desiccant bags for hygroscopic/agro cargo.",
+      "3. Tight Stuffing & Photo Log: Tally every row; capture empty, half-full, and full container photos.",
+      "4. ISO 17712 High-Security Metal Bolt Seal: Affix serialized steel bolt seal on right-hand door locking rod and tug-test.",
+      "5. BL & Gate Pass Reconciliation: Match physical seal number against Shipping Bill, EIR, and Master BL."
+    ],
+    chk_ins: [
+      "1. Endorse Shortage/Damage on POD/LR Immediately: Never sign a clean receipt; record exact shortage weight, wet/torn bags, or broken seal numbers before driver departs.",
+      "2. Timestamped Photos & Video: Capture vehicle/container number, broken/intact metal seals, tarpaulin condition, and damaged cargo.",
+      "3. Notify Insurer & Surveyor Within 24 Hours: Lodge formal intimation and hold cargo intact for joint survey.",
+      "4. Issue Monetary Claim Notice on Carrier: Serve statutory notice on transporter/shipping line within legal deadline.",
+      "5. File Police FIR (For Theft, Hijack, or Staged Tanker Accident): Obtain certified FIR copy immediately.",
+      "6. Submit Complete Claim Dossier: Policy, Invoice, Packing List, BL/LR, Load & Unload Weighbridge Slips, and Survey Report."
+    ]
+  };
+
+  function renderInteractiveList(containerId, storageKey) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const items = listStore[storageKey] || [];
+    const saved = getSaved(storageKey);
+    container.innerHTML = items.map(function (txt, idx) {
+      const done = !!saved[idx];
+      return '<label class="chk-item ' + (done ? 'done' : '') + '">' +
+        '<input type="checkbox" data-key="' + storageKey + '" data-cid="' + containerId + '" data-idx="' + idx + '" ' + (done ? 'checked' : '') + ' />' +
+        '<span>' + txt + '</span>' +
+        '</label>';
+    }).join("");
+  }
+
+  document.addEventListener("change", function (ev) {
+    const cb = ev.target;
+    if (cb && cb.matches('input[type="checkbox"][data-key]')) {
+      const key = cb.getAttribute("data-key");
+      const cid = cb.getAttribute("data-cid");
+      const idx = cb.getAttribute("data-idx");
+      const saved = getSaved(key);
+      saved[idx] = cb.checked;
+      setSaved(key, saved);
+      renderInteractiveList(cid, key);
+    }
+  });
+
+  // 5. A-to-Z Educational Knowledge Base
+  const azData = [
+    ["A", "ABC-XYZ Inventory Classification", "Segments SKUs by annual spend value (A/B/C) and demand stability (X/Y/Z) so fast-moving Class-A items sit closest to outbound docks."],
+    ["B", "Bill of Lading (BL) & Bill of Entry (BOE)", "BL is the carrier title & receipt of goods; BOE is the customs declaration filed by an importer to clear inbound cargo."],
+    ["C", "CFS, ICD & C&F Agent", "CFS = Off-dock stuffing/destuffing terminal; ICD = Rail-linked inland dry port; C&F Agent = Variable-cost regional warehouse & distribution partner."],
+    ["D", "Demurrage vs. Detention & Direct USD Freight", "Demurrage is port storage beyond free days; Detention is holding carrier containers outside port. Paying freight directly in USD saves 1.5%–3% liner FX markup."],
+    ["E", "EXW (Ex-Works) & Standard Costing", "EXW places minimum obligation on seller. Standard costing captures every cost layer from EXW to FOB, CIF, and DDP so trades never lose hidden margin."],
+    ["F", "FCA, FOB & Forward FX Cover", "FCA is ICC-recommended for containerized cargo; FOB applies to sea bulk/breakbulk. Forward FX Cover locks bank exchange rates against currency swings."],
+    ["G", "GRN & 3-Way Invoice Match", "Goods Receipt Note verified via calibrated weighbridge and matched against Purchase Order and Vendor Invoice before payment release."],
+    ["H", "HS Code & Hi-Cube (40HC) Containers", "Harmonized System tariff code governing customs duties & FTA concessions; 40HC containers add +10 CBM capacity over standard 40GP boxes."],
+    ["I", "Incoterms® 2020 & ICC(A) Insurance", "ICC global trade rules (EXW, FCA, CPT, CIP, DAP, DPU, DDP, FAS, FOB, CFR, CIF); ICC(A) provides comprehensive All-Risk cargo insurance."],
+    ["J", "JIT Procurement + Anti-Shutdown Buffer", "Purchasing strictly when required via scheduled call-offs to avoid early capital lock-up while holding a calculated buffer so plants never halt."],
+    ["L", "Letter of Credit (LC) & Landed Cost", "Bank payment guarantee against compliant shipping docs; Landed Cost includes product, packaging, origin handling, freight, insurance, duties, and financing."],
+    ["M", "Metal Bolt/Cable Seals (ISO 17712)", "High-security serialized steel seals mandatory on containers and tankers to prevent tampering, pilferage, and staged-accident fraud."],
+    ["P", "Pre-Trade 5-Pillar Feasibility Study", "Mandatory fact-check of Market Demand, Competitor CIF Prices, Buying/Selling Terms, Core Strengths, and Regulatory/FX Risks before trading."],
+    ["R", "RoDTEP & Duty Drawback", "Export tax/duty remission schemes refunded to exporters, directly lowering net FOB/CIF export pricing."],
+    ["S", "SAP S/4HANA & Standard Cost Variance", "Enterprise ERP tracking MM (procurement), WM (WMS/RFID bins), SD (orders), and standard-vs-actual landed cost variances."],
+    ["T", "T-72h Pre-Arrival Clearance & Tarpaulin SOP", "Filing import BOE 72 hours before vessel arrival; double-layer waterproof tarpaulin + metal-sealed rope lashing for open trucks."],
+    ["W", "WMS (Warehouse Management System)", "System governing directed putaway, ABC slotting, FIFO/FEFO batch control, cycle counting (99% accuracy), and dock turnaround."]
+  ];
+
+  function renderAZ() {
+    const searchEl = document.getElementById("az-search");
+    const tbody = document.getElementById("az-tbody");
+    if (!tbody) return;
+    const q = (searchEl ? searchEl.value : "").toLowerCase();
+    const filtered = azData.filter(function (r) {
+      return r[0].toLowerCase().indexOf(q) !== -1 ||
+             r[1].toLowerCase().indexOf(q) !== -1 ||
+             r[2].toLowerCase().indexOf(q) !== -1;
+    });
+    tbody.innerHTML = filtered.map(function (r) {
+      return '<tr><td><span class="pill green">' + r[0] + '</span></td><td><strong>' + r[1] + '</strong></td><td>' + r[2] + '</td></tr>';
+    }).join("");
+  }
+
+  const azInput = document.getElementById("az-search");
+  if (azInput) azInput.addEventListener("input", renderAZ);
+
+  // Initialize all views
+  calcStdCost();
+  calcJIT();
+  calcFX();
+  renderInteractiveList("pretrade-checklist", "chk_pretrade");
+  renderInteractiveList("exp-doc-list", "chk_exp_docs");
+  renderInteractiveList("imp-doc-list", "chk_imp_docs");
+  renderInteractiveList("tanker-checklist", "chk_tanker");
+  renderInteractiveList("cont-sec-checklist", "chk_cont_sec");
+  renderInteractiveList("ins-checklist", "chk_ins");
+  renderAZ();
+});
+</script>
+</body>
+</html>
